@@ -1,0 +1,19 @@
+# Web Framework
+fastapi[standard]
+uvicorn[standard]
+
+# Database & ORM
+sqlmodel
+sqlalchemy
+psycopg2-binary
+
+# Configuration
+pydantic
+pydantic-settings
+python-dotenv
+
+# Development & Testing (optional)
+pytest
+pytest-asyncio
+black
+ruff

@@ -1,0 +1,179 @@
+### Variables
+@baseUrl = http://localhost:8000
+@producto_id = 1
+@categoria_id = 1
+
+### ============================================
+### PRODUCTOS - CRUD
+### ============================================
+
+### 1. Crear un nuevo producto
+POST {{baseUrl}}/productos/
+Content-Type: application/json
+
+{
+  "nombre": "Hamburguesa Clásica",
+  "descripcion": "Hamburguesa de carne 100% con queso cheddar",
+  "precio_base": "450.00",
+  "imagen_url": ["https://example.com/hamburguesa1.jpg", "https://example.com/hamburguesa2.jpg"],
+  "disponible": true
+}
+
+### 2. Crear otro producto
+POST {{baseUrl}}/productos/
+Content-Type: application/json
+
+{
+  "nombre": "Pizza Margarita",
+  "descripcion": "Pizza con tomate, mozzarella y albahaca fresca",
+  "precio_base": "350.00",
+  "imagen_url": ["https://example.com/pizza1.jpg"],
+  "disponible": true
+}
+
+### 3. Crear un tercer producto
+POST {{baseUrl}}/productos/
+Content-Type: application/json
+
+{
+  "nombre": "Ensalada César",
+  "descripcion": "Ensalada fresca con pollo y aderezo César",
+  "precio_base": "280.00",
+  "imagen_url": ["https://example.com/ensalada1.jpg"],
+  "disponible": true
+}
+
+### 4. Listar todos los productos
+GET {{baseUrl}}/productos/
+
+### 5. Listar productos con paginación
+GET {{baseUrl}}/productos/?skip=0&limit=10
+
+### 6. Obtener un producto por ID (con categorías)
+GET {{baseUrl}}/productos/{{producto_id}}
+
+### 7. Actualizar un producto
+PUT {{baseUrl}}/productos/{{producto_id}}
+Content-Type: application/json
+
+{
+  "nombre": "Hamburguesa Premium",
+  "descripcion": "Hamburguesa de carne wagyu con queso brie",
+  "precio_base": "650.00",
+  "disponible": true
+}
+
+### 8. Actualizar solo disponibilidad
+PUT {{baseUrl}}/productos/{{producto_id}}
+Content-Type: application/json
+
+{
+  "disponible": false
+}
+
+### 9. Eliminar un producto
+DELETE {{baseUrl}}/productos/{{producto_id}}
+
+### ============================================
+### PRODUCTOS - POR CATEGORÍA
+### ============================================
+
+### 10. Listar todos los productos de una categoría
+GET {{baseUrl}}/productos/categoria/{{categoria_id}}
+
+### ============================================
+### PRODUCTOS - GESTIÓN DE CATEGORÍAS (N:M)
+### ============================================
+
+### 11. Asociar una categoría a un producto
+POST {{baseUrl}}/productos/{{producto_id}}/categorias/{{categoria_id}}
+
+### 12. Asociar otra categoría al producto
+POST {{baseUrl}}/productos/1/categorias/2
+Content-Type: application/json
+
+### 13. Remover una categoría de un producto
+DELETE {{baseUrl}}/productos/{{producto_id}}/categorias/{{categoria_id}}
+
+### ============================================
+### CATEGORÍAS - CRUD (Para referencia)
+### ============================================
+
+### 14. Crear una categoría
+POST {{baseUrl}}/categorias/
+Content-Type: application/json
+
+{
+  "name": "Hamburguesas",
+  "description": "Deliciosas hamburguesas caseras"
+}
+
+### 15. Crear otra categoría
+POST {{baseUrl}}/categorias/
+Content-Type: application/json
+
+{
+  "name": "Pizzas",
+  "description": "Pizzas artesanales horneadas al horno"
+}
+
+### 16. Crear una tercera categoría
+POST {{baseUrl}}/categorias/
+Content-Type: application/json
+
+{
+  "name": "Ensaladas",
+  "description": "Ensaladas frescas y saludables"
+}
+
+### 17. Listar todas las categorías
+GET {{baseUrl}}/categorias/
+
+### 18. Obtener una categoría por ID
+GET {{baseUrl}}/categorias/{{categoria_id}}
+
+### 19. Actualizar una categoría
+PUT {{baseUrl}}/categorias/{{categoria_id}}
+Content-Type: application/json
+
+{
+  "name": "Hamburguesas Premium",
+  "description": "Hamburguesas gourmet con ingredientes selectos"
+}
+
+### 20. Eliminar una categoría
+DELETE {{baseUrl}}/categorias/{{categoria_id}}
+
+### ============================================
+### FLUJO COMPLETO DE EJEMPLO
+### ============================================
+
+### A. Primero crear categorías
+POST {{baseUrl}}/categorias/
+Content-Type: application/json
+
+{
+  "name": "Comida Rápida",
+  "description": "Comida rápida y sabrosa"
+}
+
+### B. Crear un producto
+POST {{baseUrl}}/productos/
+Content-Type: application/json
+
+{
+  "nombre": "Sándwich de Pollo",
+  "descripcion": "Delicioso sándwich de pollo grillé",
+  "precio_base": "220.00",
+  "imagen_url": ["https://example.com/sandwich.jpg"],
+  "disponible": true
+}
+
+### C. Asociar el producto a la categoría
+POST {{baseUrl}}/productos/1/categorias/1
+
+### D. Obtener el producto con sus categorías
+GET {{baseUrl}}/productos/1
+
+### E. Listar todos los productos de esa categoría
+GET {{baseUrl}}/productos/categoria/1
